@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>手术室配件下发</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#apply" aria-label="手术室配件下发首页">
+      <span class="brand-mark" aria-hidden="true">＋</span>
+      <span>手术室配件下发</span>
+    </a>
+    <div class="connection"><span class="live-dot"></span><span id="connection-label">正在连接</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">OPERATING ROOM · SUPPLY DESK</p>
+        <h1>配件申请与下发</h1>
+        <p class="subtitle">快速提交配件需求，手术室后台实时接收并处理。</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="功能切换">
+        <button class="tab active" role="tab" aria-selected="true" data-view="apply">提交申请</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="desk">手术室后台 <span id="pending-badge" class="badge">0</span></button>
+      </div>
+    </section>
+
+    <section id="apply-view" class="view">
+      <div class="panel form-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">NEW REQUEST</p><h2>填写配件申请</h2></div>
+          <span class="heading-icon" aria-hidden="true">↗</span>
+        </div>
+        <form id="request-form">
+          <label class="field"><span>配件名称 <b>*</b></span><input name="itemName" maxlength="100" placeholder="例如：电刀笔" required></label>
+          <div class="field-row">
+            <label class="field"><span>规格 / 型号</span><input name="specification" maxlength="120" placeholder="可选填写"></label>
+            <label class="field"><span>申请人</span><input name="requester" maxlength="80" placeholder="姓名或工号"></label>
+          </div>
+          <div class="field-row quantity-row">
+            <label class="field"><span>数量 <b>*</b></span><input name="quantity" type="number" min="1" max="9999" value="1" required></label>
+            <label class="field"><span>单位</span><input name="unit" maxlength="20" value="件" placeholder="件 / 包 / 套"></label>
+          </div>
+          <label class="field"><span>备注</span><textarea name="notes" maxlength="500" rows="3" placeholder="补充说明（选填）"></textarea></label>
+          <button class="button primary submit-button" type="submit"><span>提交申请</span><span aria-hidden="true">→</span></button>
+          <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <aside class="side-note"><div class="note-icon" aria-hidden="true">i</div><div><h3>申请后会发生什么？</h3><p>提交后，手术室后台会立即收到申请。工作人员点击“已下发”后，该申请会从待处理列表移除，并保留在完成记录中。</p></div></aside>
+    </section>
+
+    <section id="desk-view" class="view hidden">
+      <div class="stats-row">
+        <div class="stat-card"><span class="stat-label">待处理申请</span><strong id="pending-count">0</strong><span class="stat-foot">等待手术室处理</span></div>
+        <div class="stat-card completed-stat"><span class="stat-label">已下发</span><strong id="completed-count">0</strong><span class="stat-foot">已完成记录</span></div>
+        <div class="desk-status"><span class="pulse"></span><div><strong>实时接收已开启</strong><span>新申请会自动显示在此页面</span></div></div>
+      </div>
+      <div class="panel list-panel">
+        <div class="list-heading"><div><p class="eyebrow">INCOMING REQUESTS</p><h2>待处理</h2></div><span id="updated-at" class="updated-at">等待更新</span></div>
+        <div id="pending-list" class="request-list"></div>
+      </div>
+      <div class="panel history-panel">
+        <div class="list-heading"><div><p class="eyebrow">COMPLETED</p><h2>已下发记录</h2></div><span class="history-hint">完成后从待处理列表移除</span></div>
+        <div id="completed-list" class="request-list compact-list"></div>
+      </div>
+    </section>
+    <footer>轻量配件申请工具 <span>·</span> 请勿填写患者姓名、病历等敏感信息</footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
